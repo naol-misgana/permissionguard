@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">PermissionGuard</string>
+    <string name="app_tagline">Android Privacy &amp; App Security Assistant</string>
+    <string name="disclaimer_no_guarantee">No known threat match does not prove an app is safe. PermissionGuard explains permissions and available evidence; it does not replace Google Play Protect.</string>
+</resources>

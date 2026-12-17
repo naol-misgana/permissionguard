@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+        FR-01 / SRS §9: Android 11+ (API 30+) restricts visibility of installed packages.
+        QUERY_ALL_PACKAGES is declared here to discover installed user apps for privacy
+        and permission review. If restricted or denied by policy, the app discloses
+        package-visibility limitations in the UI.
+    -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+
+    <!-- Optional network access for user-enabled threat-intelligence hash/package lookups (FR-09, NFR-02). -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Optional notifications for high-confidence findings or significant changes (FR-16). -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:name=".PermissionGuardApp"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="false"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.PermissionGuard">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.PermissionGuard">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>
